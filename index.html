@@ -292,6 +292,21 @@ a.li svg{width:16px;height:16px;color:#0a66c2}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+
+/* Por qué existe */
+.story{background:var(--soft);border-block:1px solid var(--line)}
+.story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.story .wrap>*{min-width:0}
+.story-l{display:grid;gap:16px;justify-items:start;position:sticky;top:110px}
+.story-l h2{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2}
+.story-r{display:grid;gap:14px;color:var(--ink-2);font-size:1rem;max-width:62ch}
+.story-r b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:4px;min-width:0}
+.facts b{font:800 1.15rem var(--display);color:var(--ink)}
+.facts span{font-size:.84rem;color:var(--mute);line-height:1.4}
+@media (max-width:1000px){.story .wrap{grid-template-columns:1fr;gap:24px}.story-l{position:static}}
+@media (max-width:600px){.facts{grid-template-columns:1fr}}
 /* Escala general en ordenador */
 @media (min-width:1001px){body{zoom:.8}}
 @media (min-width:1001px) and (max-height:700px){body{zoom:.72}}
@@ -310,10 +325,10 @@ a.li svg{width:16px;height:16px;color:#0a66c2}
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="DIRFISA, inicio"><img src="logo-claro.png" alt="DIRFISA · Dirección financiera &amp; control de gestión" width="420" height="137"></a>
     <nav class="tabs" id="tabs" aria-label="Secciones">
-      <a href="#contacto" data-s="contacto">Contacto</a>
+      <a href="#nosotros" data-s="nosotros">Por qué DIRFISA</a>
       <a href="#servicios" data-s="servicios">Servicios</a>
-      <a href="#calculadora" data-s="calculadora">Calculadora</a>
       <a href="#como" data-s="como">Cómo trabajamos</a>
+      <a href="#contacto" data-s="contacto">Contacto</a>
     </nav>
   </div>
 </header>
@@ -328,7 +343,6 @@ a.li svg{width:16px;height:16px;color:#0a66c2}
         <div class="ctas">
           <a class="btn dark" href="#contacto">Quiero un diagnóstico
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn soft" href="#calculadora">Probar la calculadora</a>
         </div>
         <div class="trust">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Sin cambiar de gestoría</span>
@@ -376,50 +390,21 @@ a.li svg{width:16px;height:16px;color:#0a66c2}
     </div>
   </section>
 
-  <section class="sec" id="contacto">
+  <section class="sec story" id="nosotros">
     <div class="wrap">
-      <div class="contact">
-        <div>
-          <span class="tag">Hablemos</span>
-          <h2>Una llamada de 15 minutos y sabrá si podemos ayudarle</h2>
-          <ul class="perks">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span><b>Gratis y sin compromiso.</b> Usted decide si seguimos.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span><b>Informe de ejemplo</b> de su sector, para que vea lo que recibirá.</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span><b>Trato directo</b> con quien analiza sus números.</span></li>
-          </ul>
-          <p class="mailalt">O escríbanos a <span class="mail" id="mail">info@dirfisa.com</span> <button class="copybtn" id="copy" type="button">Copiar</button> <span class="copied" id="copied" hidden>Copiado</span></p>
-          <p class="mailalt"><a class="li" href="https://www.linkedin.com/company/dirfisa/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Síganos en LinkedIn</a></p>
+      <div class="story-l">
+        <span class="tag"><i></i>Por qué existe DIRFISA</span>
+        <h2>Vi desde dentro cómo una pyme se hundía sin que nadie mirara los números a tiempo.</h2>
+      </div>
+      <div class="story-r">
+        <p>Gastos que nadie controlaba y adelantos de facturas que se comían las comisiones. Cuando llegaba el aviso de la gestoría, ya era tarde.</p>
+        <p>Desde entonces llevo 7 años como responsable de administración y finanzas en empresas muy distintas: una hortofrutícola, un taller de coches y una empresa de software y marketing. En todas he visto lo mismo: se trabaja mucho y se mira poco hacia delante.</p>
+        <p>No vengo a quitarle el sitio a su gestoría. Ella le cuenta lo que ya ha pasado; yo le ayudo a preparar lo que viene: presupuestos, previsión de caja y dónde ajustar. <b>A veces no se trata de ganar más, sino de perder menos.</b></p>
+        <div class="facts">
+          <div><b>7 años</b><span>dirigiendo las finanzas de pymes</span></div>
+          <div><b>3 sectores</b><span>agroalimentario, automoción y tecnología</span></div>
+          <div><b>Hacia delante</b><span>presupuestos y previsión, no solo cierres</span></div>
         </div>
-
-        <form class="form" id="form" name="contacto" novalidate>
-          <input type="hidden" name="access_key" value="effa148a-ca2e-4ad8-a1bf-8a6763f7deaf">
-          <input type="hidden" name="subject" value="Nueva solicitud desde dirfisa.com">
-          <input type="hidden" name="from_name" value="Web DIRFISA">
-          <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
-          <h3>Solicite información</h3>
-          <p class="hint">Le contactamos nosotros en el horario que elija.</p>
-          <div class="g2">
-            <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Ana García" required></div>
-            <div class="f"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" placeholder="Instalaciones García S.L." required></div>
-          </div>
-          <div class="g2">
-            <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="ana@empresa.com" required></div>
-            <div class="f"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000" required></div>
-          </div>
-          <div class="f"><label for="sector">Sector de su empresa</label><input id="sector" name="sector" placeholder="Ej.: construcción, comercio, hostelería…" required></div>
-          <fieldset class="chips">
-            <legend>¿Cuándo prefiere que le contactemos?</legend>
-            <div class="chiprow two">
-              <label><input type="radio" name="horario" value="Mañana" id="h1" checked><span>Por la mañana</span></label>
-              <label><input type="radio" name="horario" value="Tarde" id="h2"><span>Por la tarde</span></label>
-            </div>
-          </fieldset>
-          <label class="check" for="acepto"><input type="checkbox" id="acepto" name="acepto" value="sí">
-            <span>Acepto la <details><summary>información de privacidad</summary><small>Responsable: Aitor Díaz Camarena (DIRFISA), info@dirfisa.com. Finalidad: atender su solicitud y llamarle. Base legal: su consentimiento. No se ceden datos a terceros salvo a los proveedores técnicos de alojamiento web y de envío del formulario. Puede ejercer sus derechos escribiendo a ese email.</small></details></span></label>
-          <button class="btn gold" type="submit" id="enviar">Contáctame
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <p class="msg" id="msg" role="status" hidden></p>
-        </form>
       </div>
     </div>
   </section>
@@ -472,34 +457,6 @@ a.li svg{width:16px;height:16px;color:#0a66c2}
     </div>
   </section>
 
-  <section class="sec" id="calculadora" style="padding-top:0">
-    <div class="wrap">
-      <div class="calc">
-        <div>
-          <span class="tag">Calculadora</span>
-          <h2>¿Cuánto dinero tiene atrapado en facturas sin cobrar?</h2>
-          <p class="lead">Mueva las barras con sus datos. Es dinero que ya ha ganado, pero que está en la cuenta de sus clientes y no en la suya.</p>
-        </div>
-        <div class="box">
-          <div class="range">
-            <div class="row"><label for="ventas">Facturación anual (sin IVA)</label><output id="o-ventas" class="num" for="ventas"></output></div>
-            <input type="range" id="ventas" min="100000" max="2000000" step="10000" value="480000">
-          </div>
-          <div class="range">
-            <div class="row"><label for="dias">Días que tarda en cobrar</label><output id="o-dias" class="num" for="dias"></output></div>
-            <input type="range" id="dias" min="15" max="150" step="1" value="78">
-          </div>
-          <div class="result">
-            <span>Tiene pendiente de cobro, de media</span>
-            <b class="num" id="r-total"></b>
-            <small id="r-lib"></small>
-          </div>
-          <p class="fine">Cálculo: facturación con IVA del 21% × días de cobro ÷ 365. Es una estimación; el diagnóstico usa sus facturas reales.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="como" style="background:var(--soft)">
     <div class="wrap">
       <div class="head c">
@@ -515,12 +472,60 @@ a.li svg{width:16px;height:16px;color:#0a66c2}
     </div>
   </section>
 
+
+  <section class="sec" id="contacto">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <span class="tag">Hablemos</span>
+          <h2>Una llamada de 15 minutos y sabrá si podemos ayudarle</h2>
+          <ul class="perks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span><b>Gratis y sin compromiso.</b> Usted decide si seguimos.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span><b>Informe de ejemplo</b> de su sector, para que vea lo que recibirá.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span><b>Trato directo</b> con quien analiza sus números.</span></li>
+          </ul>
+          <p class="mailalt">O escríbanos a <span class="mail" id="mail">info@dirfisa.com</span> <button class="copybtn" id="copy" type="button">Copiar</button> <span class="copied" id="copied" hidden>Copiado</span></p>
+          <p class="mailalt"><a class="li" href="https://www.linkedin.com/company/dirfisa/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Síganos en LinkedIn</a></p>
+        </div>
+
+        <form class="form" id="form" name="contacto" novalidate>
+          <input type="hidden" name="access_key" value="effa148a-ca2e-4ad8-a1bf-8a6763f7deaf">
+          <input type="hidden" name="subject" value="Nueva solicitud desde dirfisa.com">
+          <input type="hidden" name="from_name" value="Web DIRFISA">
+          <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+          <h3>Solicite información</h3>
+          <p class="hint">Le contactamos nosotros en el horario que elija.</p>
+          <div class="g2">
+            <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Ana García" required></div>
+            <div class="f"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" placeholder="Instalaciones García S.L." required></div>
+          </div>
+          <div class="g2">
+            <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="ana@empresa.com" required></div>
+            <div class="f"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000" required></div>
+          </div>
+          <div class="f"><label for="sector">Sector de su empresa</label><input id="sector" name="sector" placeholder="Ej.: construcción, comercio, hostelería…" required></div>
+          <fieldset class="chips">
+            <legend>¿Cuándo prefiere que le contactemos?</legend>
+            <div class="chiprow two">
+              <label><input type="radio" name="horario" value="Mañana" id="h1" checked><span>Por la mañana</span></label>
+              <label><input type="radio" name="horario" value="Tarde" id="h2"><span>Por la tarde</span></label>
+            </div>
+          </fieldset>
+          <label class="check" for="acepto"><input type="checkbox" id="acepto" name="acepto" value="sí">
+            <span>Acepto la <details><summary>información de privacidad</summary><small>Responsable: Aitor Díaz Camarena (DIRFISA), info@dirfisa.com. Finalidad: atender su solicitud y llamarle. Base legal: su consentimiento. No se ceden datos a terceros salvo a los proveedores técnicos de alojamiento web y de envío del formulario. Puede ejercer sus derechos escribiendo a ese email.</small></details></span></label>
+          <button class="btn gold" type="submit" id="enviar">Contáctame
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="msg" id="msg" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <img src="logo.png" alt="DIRFISA" width="420" height="137">
-    <nav><a href="index.html#servicios">Servicios</a><a href="index.html#calculadora">Calculadora</a><a href="index.html#contacto">Contacto</a><a class="li" href="https://www.linkedin.com/company/dirfisa/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></nav>
+    <nav><a href="index.html#servicios">Servicios</a><a href="index.html#contacto">Contacto</a><a class="li" href="https://www.linkedin.com/company/dirfisa/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></nav>
     <div>© <span id="y">2026</span> DIRFISA</div>
   </div>
 </footer>
@@ -546,23 +551,6 @@ function fmtDate(d) { var p = d.split('-'); return p[2] + '/' + p[1] + '/' + p[0
   }, { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(function (s) { io.observe(s); });
 })();
-
-// Calculadora
-var eur = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
-var V = document.getElementById('ventas'), D = document.getElementById('dias');
-function paint(r) { r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
-function calc() {
-  var v = +V.value, d = +D.value, conIva = v * 1.21;
-  var total = conIva * d / 365, lib = conIva * Math.max(d - 45, 0) / 365;
-  document.getElementById('o-ventas').textContent = eur.format(v) + ' €';
-  document.getElementById('o-dias').textContent = d + ' días';
-  document.getElementById('r-total').textContent = eur.format(Math.round(total / 100) * 100) + ' €';
-  document.getElementById('r-lib').innerHTML = d > 45
-    ? 'Si cobrara a 45 días, liberaría <b>' + eur.format(Math.round(lib / 100) * 100) + ' €</b> de caja.'
-    : 'Cobra en 45 días o menos: es un buen plazo de cobro.';
-  paint(V); paint(D);
-}
-V.addEventListener('input', calc); D.addEventListener('input', calc); calc();
 
 // Copiar email
 document.getElementById('copy').addEventListener('click', function () {
